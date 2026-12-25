@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ai-mock-interviewer-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EVALUATION_PROVIDER
+        value: gemini
+      - key: CLIENT_ORIGINS
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_REQUEST_TIMEOUT_MS
+        value: "20000"
+      - key: REQUEST_TIMEOUT_MS
+        value: "180000"
+      - key: MONGODB_SERVER_SELECTION_TIMEOUT_MS
+        value: "5000"
