@@ -6,6 +6,9 @@ generated performance reports, interview history, and workspace settings.
 Interview sessions, questions, submitted transcripts, progress, and reports
 use the Express API and MongoDB.
 
+The repo-root `vercel.json` configures a Vercel multi-service deployment:
+Vercel serves the client and routes `/api/*` to Express on the same origin.
+
 ## Features
 
 - Configure a role, topics, difficulty, and question count before starting.
@@ -19,12 +22,15 @@ use the Express API and MongoDB.
   was supplied.
 
 ## Architecture
-
+p
 ```text
 React/Vite browser
   ├─ React Router pages and reusable UI
   ├─ SpeechSynthesis / SpeechRecognition browser APIs
-  └─ Same-origin /api requests (or configured API origin)
+  └─ Same-origin /api requests
+              │
+              ▼
+Vercel Services routes `/api/*` to Express
               │
               ▼
 Express API
@@ -116,7 +122,6 @@ client/
       useSpeechSynthesis.js    Question playback using browser speech synthesis
     main.jsx                React entry point and router setup
   vite.config.js            React/Tailwind plugins and API development proxy
-    vercel.json               Vercel SPA route fallback
     package-lock.json         Standalone frontend dependency lock
 server/
   src/
@@ -139,6 +144,7 @@ server/
   test/
     interviewApi.test.js    Provider and Mongo-backed API integration tests
 .env.example                Server-side environment variable template
+vercel.json                 Vercel client/API services and public path routing
 ```
 
 ## Main dependencies
@@ -272,10 +278,11 @@ verified certification; `heuristic_demo` is only used when explicitly selected.
 
 ## Deployment preparation
 
-Render and Vercel deployment templates are provided in [render.yaml](./render.yaml)
-and [client/vercel.json](./client/vercel.json). Follow [DEPLOYMENT.md](./DEPLOYMENT.md)
-for the full setup, Atlas access restrictions, environment variables, and smoke
-tests. The application has not been deployed to either provider.
+The repo-root [vercel.json](./vercel.json) configures the Vercel client and API
+services. [render.yaml](./render.yaml) remains an alternative for hosting the
+API separately on Render. Follow [DEPLOYMENT.md](./DEPLOYMENT.md) for the
+multi-service setup, Atlas access, environment variables, and smoke tests. The
+application has not been deployed.
 
 ## Known limitations and security considerations
 

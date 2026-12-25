@@ -1,16 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import requireDatabase from "../src/middleware/requireDatabase.js";
-import { getReadiness } from "../src/controllers/healthController.js";
 
-test("interview APIs fail explicitly when MongoDB is disconnected", () => {
+process.env.MONGODB_URI = "";
+const [{ default: requireDatabase }, { getReadiness }] = await Promise.all([
+  import("../src/middleware/requireDatabase.js"),
+  import("../src/controllers/healthController.js"),
+]);
+
+test("interview APIs fail explicitly when MongoDB is disconnected", async () => {
   let databaseError;
-  requireDatabase({}, {}, (error) => { databaseError = error; });
+  await requireDatabase({}, {}, (error) => { databaseError = error; });
   assert.equal(databaseError?.statusCode, 503);
   assert.equal(databaseError?.code, "DATABASE_UNAVAILABLE");
 });
 
-test("readiness reports 503 when the database is disconnected", () => {
+test("readiness reports 503 when the database is disconnected", async () => {
   let statusCode;
   let body;
   const response = {
@@ -24,7 +28,7 @@ test("readiness reports 503 when the database is disconnected", () => {
     },
   };
 
-  getReadiness({}, response);
+  await getReadiness({}, response);
 
   assert.equal(statusCode, 503);
   assert.equal(body.status, "not_ready");
