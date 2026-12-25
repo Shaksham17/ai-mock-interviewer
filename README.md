@@ -116,6 +116,8 @@ client/
       useSpeechSynthesis.js    Question playback using browser speech synthesis
     main.jsx                React entry point and router setup
   vite.config.js            React/Tailwind plugins and API development proxy
+    vercel.json               Vercel SPA route fallback
+    package-lock.json         Standalone frontend dependency lock
 server/
   src/
     app.js                  Express middleware and route registration
@@ -271,8 +273,8 @@ verified certification; `heuristic_demo` is only used when explicitly selected.
 ## Deployment preparation
 
 Render and Vercel deployment templates are provided in [render.yaml](./render.yaml)
-and [vercel.json](./vercel.json). Follow [DEPLOYMENT.md](./DEPLOYMENT.md) for
-the full setup, Atlas access restrictions, environment variables, and smoke
+and [client/vercel.json](./client/vercel.json). Follow [DEPLOYMENT.md](./DEPLOYMENT.md)
+for the full setup, Atlas access restrictions, environment variables, and smoke
 tests. The application has not been deployed to either provider.
 
 ## Known limitations and security considerations

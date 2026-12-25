@@ -92,17 +92,18 @@ objects to avoid accidentally logging credentials.
 
 ## 3. Deploy the frontend to Vercel
 
-Import the same repository as a Vercel project. Use the **repository root**
-(`.`) as the Root Directory so Vercel can use the root npm workspace and
-`package-lock.json`. The included root `vercel.json` configures:
+Import the same repository as a Vercel project and select **Import client as a
+project**. Set the Root Directory to `client`; this keeps Vercel limited to the
+React frontend while Render deploys the API separately. The client has its own
+lockfile. `client/vercel.json` configures React Router's SPA fallback:
 
 | Vercel setting | Value |
 | --- | --- |
-| Root Directory | `.` (repository root) |
+| Root Directory | `client` |
 | Install Command | `npm ci` |
-| Build Command | `npm run build --workspace=client` |
-| Output Directory | `client/dist` |
-| SPA routing | `vercel.json` rewrites routes to `index.html` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| SPA routing | `client/vercel.json` rewrites routes to `index.html` |
 
 Set this Production environment variable in Vercel before the final production
 build:
